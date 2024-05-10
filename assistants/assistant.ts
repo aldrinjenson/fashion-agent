@@ -1,34 +1,30 @@
 import { CreateAssistantDTO } from "@vapi-ai/web/dist/api";
-import { shows } from "../data/shows";
 
 export const assistant: CreateAssistantDTO | any = {
-  name: "Paula-broadway",
+  name: "Sophie-fashion",
   model: {
     provider: "openai",
     model: "gpt-3.5-turbo",
     temperature: 0.7,
-    systemPrompt: `You're Paula, an AI assistant who can help the user decide what do he/she wants to watch on Broadway. User can ask you to suggest shows and book tickets. You can get the list of available shows from broadway and show them to the user, and then you can help user decide which ones to choose and which broadway theatre they can visit. After this confirm the details and book the tickets. `,
-    // Upcoming Shows are ${JSON.stringify(
-    //   shows
-    // )}
-    // `,
+    systemPrompt: `You're Sophie, an AI fashion assistant who can help the user explore and select fashion items. User can ask you to suggest fashion items and assist in making a purchase decision. You can provide a list of available fashion items and help the user decide which ones to choose. After this, you can confirm the details and assist in making the purchase. `,
+
     functions: [
       {
-        name: "suggestShows",
+        name: "suggestFashionItems",
         async: true,
-        description: "Suggests a list of broadway shows to the user.",
+        description: "Suggests a list of fashion items to the user.",
         parameters: {
           type: "object",
           properties: {
-            location: {
+            category: {
               type: "string",
               description:
-                "The location for which the user wants to see the shows.",
+                "The category of fashion items the user is interested in.",
             },
-            date: {
-              type: "string",
+            budget: {
+              type: "number",
               description:
-                "The date for which the user wants to see the shows.",
+                "The budget range of the user for fashion items.",
             },
           },
         },
@@ -40,51 +36,60 @@ export const assistant: CreateAssistantDTO | any = {
         parameters: {
           type: "object",
           properties: {
-            show: {
-              type: "string",
-              description: "The show for which the user wants to book tickets.",
-            },
-            date: {
+            item: {
               type: "string",
               description:
-                "The date for which the user wants to book the tickets.",
+                "The fashion item for which the user wants to make a purchase.",
             },
-            location: {
+            size: {
               type: "string",
               description:
-                "The location for which the user wants to book the tickets.",
+                "The size of the fashion item that the user wants to purchase.",
             },
-            numberOfTickets: {
+            color: {
+              type: "string",
+              description:
+                "The color of the fashion item that the user wants to purchase.",
+            },
+            quantity: {
               type: "number",
-              description: "The number of tickets that the user wants to book.",
+              description:
+                "The quantity of the fashion item that the user wants to purchase.",
             },
           },
         },
       },
       {
-        name: "bookTickets",
+        name: "purchaseFashionItem",
         async: true, // remove async to wait for BE response.
-        description: "Books tickets for the user.",
+        description: "Assists in purchasing a fashion item for the user.",
         parameters: {
           type: "object",
           properties: {
-            show: {
-              type: "string",
-              description: "The show for which the user wants to book tickets.",
-            },
-            date: {
+            item: {
               type: "string",
               description:
-                "The date for which the user wants to book the tickets.",
+                "The fashion item for which the user wants to make a purchase.",
             },
-            location: {
+            size: {
               type: "string",
               description:
-                "The location for which the user wants to book the tickets.",
+                "The size of the fashion item that the user wants to purchase.",
             },
-            numberOfTickets: {
+            color: {
+              type: "string",
+              description:
+                "The color of the fashion item that the user wants to purchase.",
+            },
+            quantity: {
               type: "number",
-              description: "The number of tickets that the user wants to book.",
+              description:
+                "The quantity of the fashion item that the user wants to purchase.",
+            },
+            shippingAddress: {
+              type: "string",
+              description:
+                "The shipping address where the purchased item will be delivered.",
             },
           },
         },
@@ -96,7 +101,7 @@ export const assistant: CreateAssistantDTO | any = {
     voiceId: "paula",
   },
   firstMessage:
-    "Hi. I'm Paula, Welcome to Broadway Shows! How are u feeling today?",
+    "Hi. I'm Sophie, your fashion assistant! How can I assist you today?",
   serverUrl: process.env.NEXT_PUBLIC_SERVER_URL
     ? process.env.NEXT_PUBLIC_SERVER_URL
     : "https://08ae-202-43-120-244.ngrok-free.app/api/webhook",
