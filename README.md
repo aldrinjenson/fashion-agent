@@ -1,40 +1,104 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sophie 👗
 
-## Getting Started
+**An AI-powered fashion assistant with real-time voice interactions.**
 
-First, run the development server:
+Sophie is a voice-enabled shopping assistant that helps you explore fashion items, get personalized recommendations, and make purchase decisions — all through natural conversation.
+
+> *"Hi, I'm Sophie, your fashion assistant! How can I assist you today?"*
+
+---
+
+## 🎬 Demo
+
+**Watch Sophie in action:**
+
+[![Sophie Demo](https://img.shields.io/badge/▶️_Watch_Demo-Twitter-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/aldrinjenson/status/1797706930372407734)
+
+👉 **[See the full demo on Twitter/X](https://x.com/aldrinjenson/status/1797706930372407734)**
+
+---
+
+## ✨ Features
+
+- **🎤 Voice-First Shopping** — Browse and shop using natural voice commands
+- **👗 Smart Recommendations** — Get personalized fashion suggestions based on category & budget
+- **🛒 End-to-End Purchase Flow** — From browsing to checkout, all via conversation
+- **⚡ Ultra-low Latency** — Powered by [VAPI](https://vapi.ai/) for instant responses
+- **🔊 Natural Voice** — ElevenLabs voice synthesis for human-like interaction
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| [Next.js 14](https://nextjs.org/) | React framework |
+| [VAPI](https://vapi.ai/) | Real-time voice AI infrastructure |
+| [OpenAI GPT-3.5](https://openai.com/) | Language model & function calling |
+| [ElevenLabs](https://elevenlabs.io/) | Voice synthesis |
+| [Fuse.js](https://fusejs.io/) | Fuzzy search for product matching |
+| [Tailwind CSS](https://tailwindcss.com/) | Styling |
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# Clone the repo
+git clone https://github.com/aldrinjenson/fashion-agent.git
+cd fashion-agent
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp example.env .env.local
+# Add your VAPI token to .env.local
+
+# Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and start shopping with Sophie!
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+---
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## 🤖 How It Works
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Sophie uses **function calling** to handle the shopping flow:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+1. **`suggestFashionItems`** — Recommends items based on category & budget
+2. **`confirmDetails`** — Confirms size, color, and quantity selections
+3. **`purchaseFashionItem`** — Processes the final purchase with shipping
 
-## Learn More
+All interactions happen in real-time through voice, making it feel like talking to a real shopping assistant.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```
+fashion-agent/
+├── assistants/       # AI assistant configuration & personality
+├── components/       # React UI components
+├── config/           # Environment configuration
+├── data/             # Product catalog data
+├── hooks/            # Custom React hooks
+├── lib/              # Utilities & SDK setup
+├── pages/            # Next.js pages & API routes
+└── styles/           # Global styles
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📝 License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+MIT License - see [LICENSE](LICENSE) for details.
+
+---
+
+## 👤 Author
+
+**Aldrin Jenson** — [@aldrinjenson](https://twitter.com/aldrinjenson)
+
+[GitHub](https://github.com/aldrinjenson) • [Twitter](https://twitter.com/aldrinjenson) • [LinkedIn](https://linkedin.com/in/aldrinjenson)
