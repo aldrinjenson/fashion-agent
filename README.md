@@ -10,11 +10,9 @@ Sophie is a voice-enabled shopping assistant that helps you explore fashion item
 
 ## 🎬 Demo
 
-**Watch Sophie in action:**
+[![Sophie browsing the store and opening a product, driven entirely by voice](docs/demo.gif)](https://x.com/aldrinjenson/status/1797706930372407734)
 
-[![Sophie Demo](https://img.shields.io/badge/▶️_Watch_Demo-Twitter-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/aldrinjenson/status/1797706930372407734)
-
-👉 **[See the full demo on Twitter/X](https://x.com/aldrinjenson/status/1797706930372407734)**
+Every click above is made by the agent in response to voice. ▶ **[Watch the full 2-minute demo with sound on X](https://x.com/aldrinjenson/status/1797706930372407734).**
 
 ---
 
